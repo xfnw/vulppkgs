@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage {
   pname = "wahs";
-  version = "0-unstable-2026-11-15";
+  version = "0-unstable-2026-11-22";
 
   src = fetchFromGitHub {
     owner = "xfnw";
     repo = "wahs";
-    rev = "2809d33c22925a3ae9be768d1008767b546d6142";
-    hash = "sha256-yVAVR3aUichMCVWZRGJngqImuo90l6stW7qYTRnlXM8=";
+    rev = "e53617ee2c9bea53adf608b38acf5d4779a5a632";
+    hash = "sha256-7IBP5xh0uvM9s5R6qu6bQVSvXoBzgnqOV8JgB8JVRZw=";
   };
 
-  cargoHash = "sha256-PU8pdM4+lNsL0xp/t//3ywnlwa481Ohfp9xaRUqnU3c=";
+  cargoHash = "sha256-1922PykMz8Ft+czNi4kciApb/w1qO2gre4rliUZav3A=";
 
   nativeBuildInputs = [ pkgconf ];
   buildInputs = [ zstd ];
