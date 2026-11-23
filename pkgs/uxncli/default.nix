@@ -4,13 +4,13 @@
 
 stdenv.mkDerivation {
   pname = "uxncli";
-  version = "79K-unstable-2026-09-23";
+  version = "79K-unstable-2026-11-17";
 
   src = fetchFromSourcehut {
     owner = "~rabbits";
     repo = "uxncli";
-    rev = "8d8bb97c33e79903640b4d18b2f16e04f9e0f61c";
-    hash = "sha256-7lwgOCXry0Xd5G9qXT2QawXJs2ucunUfa/wIcHP8p04=";
+    rev = "4efa8911994997913ada0a627777faaa52f52a9b";
+    hash = "sha256-EtuSdANSEBWYO+Wl7km1B5I8h6zstU2mywmQfIrqfzc=";
   };
 
   buildPhase = ''
