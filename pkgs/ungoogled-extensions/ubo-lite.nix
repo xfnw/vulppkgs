@@ -7,15 +7,15 @@ let
   crx = fetchurl {
     # returned from:
     # https://clients2.google.com/service/update2/crx?acceptformat=crx2,crx3&prodversion=${chromiumMajorVersion}.0&x=id%3Dddkjiahejlhfcafbddmgiahcphecmpfh%26installsource%3Dondemand%26uc
-    url = "https://clients2.googleusercontent.com/crx/blobs/ARGaeZKy0MntTWoaSWHJ1Cd-bdOoe9PTiX2WvKI9mHoDkkaEKW322NFluaSffMgr7CnoxiQYLaBnZm6ZSw4o0sFAqVHxsWv90GqTKgH_4OG4sLyI6PvKFWYIbfL2ArssxzSkAMZSmuVrDjhp5ughxOV3WagTbv5-GW3oAg/DDKJIAHEJLHFCAFBDDMGIAHCPHECMPFH_2026_1122_1948_0.crx";
-    hash = "sha256-7XNM9qMFYXQ9SoMaAfza1NeIo2msEFNVA4P8hQAoomU=";
+    url = "https://clients2.googleusercontent.com/crx/blobs/ARGaeZK8XsPGDFyrABNIic4il6jAp4b96605TEAJpfG6rZQehglLqIvDQnvRmKHHp-SYoLnm5ZRtegzWokQIS3nBi7q8N-MSDQ73P_6KupWJsUBKlOjhEpk9d0Xol-S8nAFwAMZSmuUW9p0D8dnhYn7i7izJQzC3pjCGug/DDKJIAHEJLHFCAFBDDMGIAHCPHECMPFH_2026_1124_1811_0.crx";
+    hash = "sha256-WmWS/jPVnR/6LvLlK6W0D9xzafGy33O+Ga76qhrgFQg=";
   };
 in
 writeTextFile {
   name = "ubo-lite";
   text = builtins.toJSON {
     external_crx = crx;
-    external_version = "2026.1122.1948";
+    external_version = "2026.1124.1811";
   };
   destination = "/share/chromium/extensions/${extid}.json";
 }
