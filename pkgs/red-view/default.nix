@@ -1,4 +1,5 @@
 { stdenvNoCC
+, fetchurl
 , stdenv_32bit
 , fetchFromGitHub
 , pkgsi686Linux
@@ -6,13 +7,13 @@
 }:
 
 let
-  rebol = stdenvNoCC.mkDerivation rec {
+  rebol = stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "rebol";
     version = "278";
 
-    src = fetchTarball {
-      url = "https://www.rebol.com/downloads/v${version}/rebol-core-${version}-4-2.tar.gz";
-      sha256 = "0jml7ijhb5cg2k0zvbf37gqlf5k9wpr94mkr7pzw8n1q8brvsl1z";
+    src = fetchurl {
+      url = "https://www.rebol.com/downloads/v${finalAttrs.version}/rebol-core-${finalAttrs.version}-4-2.tar.gz";
+      hash = "sha256-f3Wxl8AaP//aXBVlWjAGdC3Q6y9qJIZR+qgNB/0FO7A=";
     };
 
     buildPhase = ''
@@ -24,16 +25,16 @@ let
     installPhase = ''
       install -D rebol-core/rebol $out/bin/rebol
     '';
-  };
+  });
   r2 = "${rebol}/bin/rebol";
-in stdenvNoCC.mkDerivation rec {
+in stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "red-view";
   version = "0.6.6";
 
   src = fetchFromGitHub {
     owner = "red";
     repo = "red";
-    rev = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-x47N5rcSf0cjTt6aqDOR9lJ5JlS6TkPl+y5DFzZucL4=";
   };
 
@@ -72,4 +73,4 @@ in stdenvNoCC.mkDerivation rec {
       patterns.isMusl
     ];
   };
-}
+})
