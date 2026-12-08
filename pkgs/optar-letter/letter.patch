@@ -1,0 +1,29 @@
+diff -ru a/optar.h b/optar.h
+--- a/optar.h	2015-02-09 12:46:21.000000000 -0500
++++ b/optar.h	2026-12-08 14:39:18.890371828 -0500
+@@ -9,9 +9,9 @@
+ #define CPITCH 24 /* Distance between cross centers */
+ 
+ /* XCROSSES A4 65, US Letter 67. */
+-#define XCROSSES 65 /* Number of crosses horizontally */
++#define XCROSSES 67 /* Number of crosses horizontally */
+ /* YCROSSES A4 93, US Letter 87. */
+-#define YCROSSES 93 /* Number of crosses vertically */
++#define YCROSSES 87 /* Number of crosses vertically */
+ 
+ #define DATA_WIDTH (CPITCH*(XCROSSES-1)+2*CHALF) /* The rectangle occupied by
+ 						    the data and crosses */
+diff -ru a/pgm2ps b/pgm2ps
+--- a/pgm2ps	2015-02-09 12:46:21.000000000 -0500
++++ b/pgm2ps	2026-12-08 14:38:08.848335062 -0500
+@@ -10,8 +10,8 @@
+ #	     573.84x755.28+19.08+18.36 for US Letter.
+ #            Don't forget to change XCROSSES and YCROSSES in optar.h and
+ #            recompile.
+-	convert -page 556.56x807.12+19.22+17.44 "$1" "$target"
+-#	convert -page 573.84x755.28+19.08+18.36 "$1" "$target"
++#	convert -page 556.56x807.12+19.22+17.44 "$1" "$target"
++	convert -page 573.84x755.28+19.08+18.36 "$1" "$target"
+ 	shift
+ done
+ 

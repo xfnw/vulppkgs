@@ -20,6 +20,8 @@ lib.makeScope newScope (self: {
 
   metrics-relay = self.callPackage ./metrics-relay { };
 
+  optar-letter = self.callPackage ./optar-letter { };
+
   pbcli = self.callPackage ./pbcli { };
 
   pkgsCross = lib.mapAttrs
