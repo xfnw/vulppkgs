@@ -4,16 +4,16 @@
 
 rustPlatform.buildRustPackage {
   pname = "metrics-relay";
-  version = "0-unstable-2026-11-07";
+  version = "0-unstable-2026-12-08";
 
   src = fetchFromGitHub {
     owner = "xfnw";
     repo = "workspace";
-    rev = "6525e03d751fca93ba5a20fa58977ed6f110fad3";
-    hash = "sha256-t0qS/7zE/qOBf1obvJqm8L7txPpE9UZUkLnaecyCS9s=";
+    rev = "d8706b7d4b53db73e04edb6eb8504462247ee0f8";
+    hash = "sha256-QWHZ1xmOMJeV+QPrBe5jfGM66PkqzjKjJa3kfpr+dlg=";
   };
 
-  cargoHash = "sha256-tRNUSR2ezD2WZEJmSnYQfisXGRQHNodCbn6I8tP31Z4=";
+  cargoHash = "sha256-BqjEx7Oujfex3TzdX04KBfsmqmrKaCVM6gJK5ZJb1qQ=";
 
   buildAndTestSubdir = "crates/metrics-relay";
 }
