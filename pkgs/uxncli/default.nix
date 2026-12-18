@@ -20,4 +20,6 @@ stdenv.mkDerivation {
   installPhase = ''
     install -Dt $out/bin uxncli
   '';
+
+  meta.mainProgram = "uxncli";
 }
