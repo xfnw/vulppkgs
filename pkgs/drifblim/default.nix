@@ -1,6 +1,7 @@
 { stdenv
 , stdenvNoCC
 , fetchFromSourcehut
+, lib
 , makeWrapper
 , uxncli
 }:
@@ -60,12 +61,12 @@ in stdenvNoCC.mkDerivation {
   nativeBuildInputs = [ makeWrapper ];
 
   buildPhase = ''
-    ${uxncli}/bin/uxncli ${drifblim-bootstrap} src/drifblim.tal drifblim.rom
+    ${lib.getExe uxncli} ${drifblim-bootstrap} src/drifblim.tal drifblim.rom
   '';
 
   installPhase = ''
     install -Dm 444 -t $out/bin drifblim.rom
-    makeWrapper ${uxncli}/bin/uxncli $out/bin/drifblim --add-flag $out/bin/drifblim.rom
+    makeWrapper ${lib.getExe uxncli} $out/bin/drifblim --add-flag $out/bin/drifblim.rom
   '';
 
   meta.mainProgram = "drifblim";
