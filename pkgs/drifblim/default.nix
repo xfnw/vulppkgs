@@ -67,4 +67,6 @@ in stdenvNoCC.mkDerivation {
     install -Dm 444 -t $out/bin drifblim.rom
     makeWrapper ${uxncli}/bin/uxncli $out/bin/drifblim --add-flag $out/bin/drifblim.rom
   '';
+
+  meta.mainProgram = "drifblim";
 }
