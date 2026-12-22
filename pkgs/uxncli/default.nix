@@ -2,15 +2,15 @@
 , fetchFromSourcehut
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "uxncli";
-  version = "79K-unstable-2026-09-23";
+  version = "78K";
 
   src = fetchFromSourcehut {
     owner = "~rabbits";
     repo = "uxncli";
-    rev = "8d8bb97c33e79903640b4d18b2f16e04f9e0f61c";
-    hash = "sha256-7lwgOCXry0Xd5G9qXT2QawXJs2ucunUfa/wIcHP8p04=";
+    tag = finalAttrs.version;
+    hash = "sha256-8O/jlvrexwIc6voDvgSdK+74lWSuvpCl1BLQIEjS+SE=";
   };
 
   buildPhase = ''
@@ -22,4 +22,4 @@ stdenv.mkDerivation {
   '';
 
   meta.mainProgram = "uxncli";
-}
+})
