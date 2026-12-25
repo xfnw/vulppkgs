@@ -49,13 +49,13 @@ let
   };
 in stdenvNoCC.mkDerivation {
   pname = "drifblim";
-  version = "54K-unstable-2026-12-13";
+  version = "54K-unstable-2026-12-23";
 
   src = fetchFromSourcehut {
     owner = "~rabbits";
     repo = "drifblim";
-    rev = "e5c5159015241e34caafa22d34e4bb1fddc5dcba";
-    hash = "sha256-tlIx7/0Vhq0hzAvjqtzi8X5rQP59WzQSTluRFiP8sIQ=";
+    rev = "317e7e00b291644b5f3d8042396427cd0c545d66";
+    hash = "sha256-IVBZdVfKcu3HkLab8I7MNnHp4z2xRaAzYbMSpGSKZL8=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
