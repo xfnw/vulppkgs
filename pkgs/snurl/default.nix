@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "snurl";
-  version = "0-unstable-2026-10-15";
+  version = "0-unstable-2026-11-22";
 
   src = fetchFromCodeberg {
     owner = "liberty";
     repo = "snurl";
-    rev = "660ccf714ac4f29f4cf4d1f5a9adbb8f4f5a4b3e";
-    hash = "sha256-gwZGIkEJv3VjiA0EXOMg5ASp/iuJ9S9ahdy6jUbedCs=";
+    rev = "3f9e9b73b8b9ad878fe34f4eaf2ff733a6379547";
+    hash = "sha256-2Mfmz5GJaGKcJlW/KxvQ2OFcGBfkVzVY//h4tTJ2JLQ=";
   };
 
   nativeBuildInputs = [ zig pkgconf ];
