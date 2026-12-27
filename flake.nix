@@ -6,7 +6,7 @@
   outputs = { self, nixpkgs }: {
     nixosModules.default = import ./modules;
     overlays.default = final: prev: {
-      vulp = import ./. { pkgs = final; };
+      vulp = final.callPackages ./pkgs { };
     };
     legacyPackages = nixpkgs.lib.genAttrs [
       "aarch64-darwin"

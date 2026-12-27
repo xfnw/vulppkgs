@@ -1,4 +1,4 @@
-{ stdenv
+{ pkgsBuildBuild
 , stdenvNoCC
 , fetchFromSourcehut
 , lib
@@ -7,7 +7,7 @@
 }:
 
 let
-  uxnasm-archive = stdenv.mkDerivation {
+  uxnasm-archive = pkgsBuildBuild.stdenv.mkDerivation {
     pname = "uxnasm-archive";
     version = "0-unstable-2025-12-28";
 
@@ -39,8 +39,10 @@ let
       hash = "sha256-jyhLOJIOfYosXjrVv77kvKsDurz5O3vHEo5DGnCqrY0=";
     };
 
+    nativeBuildInputs = [ uxnasm-archive ];
+
     buildPhase = ''
-      ${uxnasm-archive}/bin/uxnasm src/drifblim.tal drifblim.rom
+      uxnasm src/drifblim.tal drifblim.rom
     '';
 
     installPhase = ''
@@ -58,10 +60,10 @@ in stdenvNoCC.mkDerivation {
     hash = "sha256-IVBZdVfKcu3HkLab8I7MNnHp4z2xRaAzYbMSpGSKZL8=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [ makeWrapper uxncli ];
 
   buildPhase = ''
-    ${lib.getExe uxncli} ${drifblim-bootstrap} src/drifblim.tal drifblim.rom
+    uxncli ${drifblim-bootstrap} src/drifblim.tal drifblim.rom
   '';
 
   installPhase = ''

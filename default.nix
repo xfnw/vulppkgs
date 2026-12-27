@@ -1,3 +1,5 @@
 { pkgs ? import <nixpkgs> args, ... }@args:
 
-pkgs.callPackage ./pkgs { }
+(pkgs.extend (final: prev: {
+  vulp = final.callPackage ./pkgs { };
+})).vulp
